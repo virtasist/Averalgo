@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KalveriasWear · Editorial Fashion Store (Demo)</title>
+  <meta name="description" content="Tienda ficticia de demostración especializada en moda y calzado con experiencia editorial limpia. Creada por Norbidata." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FDFBF7;
+      color: #1A1A1A;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      margin: 0;
+      padding: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    @keyframes periodic-wave {
+      0%, 16% { transform: rotate(0deg); }
+      3% { transform: rotate(28deg); }
+      6% { transform: rotate(-14deg); }
+      9% { transform: rotate(28deg); }
+      12% { transform: rotate(-8deg); }
+      16%, 100% { transform: rotate(0deg); }
+    }
+
+    .animate-robot-wave {
+      transform-origin: 35px 27px;
+      animation: periodic-wave 9.6s ease-in-out infinite;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-6 right-6 z-50 bg-[#1A1A1A] text-white px-6 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 border border-white/10 opacity-0 transition-opacity duration-300 pointer-events-none text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-[#D4B996]"></span>
+    <span id="toast-text">Notification</span>
+  </div>
+
+  <div class="overflow-x-hidden w-full">
+    <!-- Top Demo Bar -->
+    <div class="bg-[#1A1A1A] text-[#FDFBF7] py-2 px-4 text-center text-xs tracking-wider uppercase font-medium flex items-center justify-center gap-2 overflow-x-hidden">
+      <span class="w-2 h-2 rounded-full bg-[#D4B996] animate-pulse flex-shrink-0"></span>
+      <span id="txt-demo-badge" class="truncate">Fictional fashion & footwear demo store · Created by Norbidata</span>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-[#E6E1DA] transition-all overflow-x-hidden w-full">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 overflow-x-hidden">
+        
+        <div class="flex items-center gap-2.5 cursor-pointer min-w-0 flex-shrink" onclick="navigateTo('home')">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#1A1A1A] flex items-center justify-center text-[#FDFBF7] font-serif font-black text-lg sm:text-xl shadow-md flex-shrink-0">
+            K
+          </div>
+          <div class="min-w-0">
+            <span class="text-lg sm:text-2xl font-serif font-bold tracking-tight text-[#1A1A1A] truncate block">
+              Kalverias<span class="text-[#8C6D53]">Wear</span>
+            </span>
+            <p id="txt-brand-sub" class="text-[9px] sm:text-[10px] text-stone-500 tracking-widest uppercase font-medium truncate">Editorial Fashion Store</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-4 flex-shrink-0 overflow-x-hidden">
+          <!-- Language Selector -->
+          <div class="flex items-center bg-stone-100 border border-[#E6E1DA] rounded-full p-1 shadow-sm flex-shrink-0">
+            <button onclick="setLang('EN')" id="lang-en" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-all bg-[#1A1A1A] text-white shadow-sm">EN</button>
+            <button onclick="setLang('ES')" id="lang-es" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-all text-stone-600 hover:text-black">ES</button>
+            <button onclick="setLang('AR')" id="lang-ar" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-all text-stone-600 hover:text-black">AR</button>
+          </div>
+
+          <button id="back-home-btn" onclick="navigateTo('home')" class="hidden whitespace-nowrap text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#8C6D53] transition-colors bg-stone-100 px-3 sm:px-4 py-2 rounded-full border border-[#E6E1DA] flex-shrink-0">
+            <span id="txt-back-home">← Back to Home</span>
+          </button>
+
+          <button onclick="toggleCart(true)" class="relative p-2 sm:p-2.5 rounded-full bg-stone-100 hover:bg-stone-200 text-[#1A1A1A] transition-all border border-[#E6E1DA] group flex-shrink-0">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+            <span id="cart-badge" class="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 bg-[#1A1A1A] text-white rounded-full text-[10px] sm:text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN DYNAMIC CONTENT CONTAINER -->
+    <main id="main-content" class="w-full overflow-x-hidden">
+      <!-- Injected via JavaScript -->
+    </main>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto" onclick="handleModalBackdropClick(event)">
+    <div class="bg-white rounded-3xl border border-[#E6E1DA] max-w-2xl w-full p-5 sm:p-8 relative shadow-2xl overflow-y-auto max-h-[90vh] my-auto">
+      <button onclick="closeModal()" class="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors z-10">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <div id="modal-body" class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden justify-end overflow-x-hidden" onclick="handleCartBackdropClick(event)">
+    <div class="bg-white w-full max-w-md h-full p-5 sm:p-8 flex flex-col justify-between border-l border-[#E6E1DA] shadow-2xl overflow-y-auto" onclick="event.stopPropagation()">
+      <div>
+        <div class="flex justify-between items-center mb-6 pb-4 border-b border-[#E6E1DA]">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-[#1A1A1A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+            <h3 id="txt-cart-title" class="text-xl font-serif font-bold text-[#1A1A1A]">Your Editorial Bag</h3>
+          </div>
+          <button onclick="toggleCart(false)" class="p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items-container" class="space-y-4 max-h-[45vh] sm:max-h-[50vh] overflow-y-auto pr-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-[#E6E1DA] space-y-4">
+        <div class="flex justify-between text-sm">
+          <span id="txt-subtotal" class="text-stone-600">Subtotal</span>
+          <span id="cart-subtotal-val" class="font-bold text-[#1A1A1A]">$0.00</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span id="txt-shipping" class="text-stone-600">Express Shipping (Demo)</span>
+          <span id="txt-free" class="font-bold text-emerald-600">Free</span>
+        </div>
+        <div class="flex justify-between text-lg font-serif font-bold pt-2 border-t border-[#E6E1DA]">
+          <span id="txt-est-total">Estimated Total</span>
+          <span id="cart-total-val" class="text-[#1A1A1A]">$0.00</span>
+        </div>
+
+        <button onclick="checkoutSimulation()" id="txt-checkout" class="w-full py-4 rounded-full bg-[#1A1A1A] hover:bg-stone-800 text-white font-semibold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2">
+          <span>Proceed to Checkout (Demo)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot Flotante Esquina Inferior Derecha -->
+  <div class="fixed bottom-6 right-6 z-50 overflow-visible">
+    <button onclick="toggleChat()" id="chat-toggle-btn" class="relative bg-transparent border-none p-0 cursor-pointer transition-transform duration-300 hover:scale-110 focus:outline-none overflow-visible group" title="Need help?">
+      <svg class="w-[76px] h-[76px] sm:w-[84px] sm:h-[84px] text-white overflow-visible flex-shrink-0" style="filter: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.35)); overflow: visible;" viewBox="0 0 50 50" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M25 3 V8" stroke="#1E293B" stroke-width="1.8"></path>
+        <circle cx="25" cy="2" r="1.5" fill="white" stroke="#1E293B" stroke-width="1.5"></circle>
+        <rect x="13" y="8" width="24" height="16" rx="5" fill="white" stroke="#1E293B" stroke-width="1.8"></rect>
+        <rect x="16" y="11.5" width="18" height="9" rx="3" fill="#0F172A" stroke="#0F172A"></rect>
+        <circle cx="20.5" cy="16" r="2" fill="#38BDF8"></circle>
+        <circle cx="29.5" cy="16" r="2" fill="#38BDF8"></circle>
+        <path d="M21 19 Q25 21.5 29 19" stroke="#38BDF8" stroke-width="1.5"></path>
+        <rect x="15" y="25" width="20" height="14" rx="4" fill="white" stroke="#1E293B" stroke-width="1.8"></rect>
+        <circle cx="25" cy="32" r="2.5" fill="#8C6D53"></circle>
+        <path d="M15 27 H10 V33" stroke="#1E293B" stroke-width="1.8"></path>
+        <g class="animate-robot-wave" style="transform-origin: 35px 27px;">
+          <path d="M35 27 H40 Q43 23 41.5 20" stroke="#1E293B" stroke-width="1.8" fill="white"></path>
+          <circle cx="42" cy="19" r="1.8" fill="white" stroke="#1E293B" stroke-width="1.5"></circle>
+        </g>
+      </svg>
+      <span class="absolute top-1 right-1 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white shadow-md animate-pulse"></span>
+    </button>
+
+    <!-- Chat Window -->
+    <div id="chat-window" class="bg-white w-[calc(100vw-3rem)] sm:w-[380px] h-[480px] sm:h-[500px] rounded-3xl border border-[#E6E1DA] shadow-2xl flex flex-col overflow-hidden hidden absolute bottom-0 right-0">
+      <div class="bg-[#1A1A1A] text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+            <svg class="w-4 h-4 text-[#D4B996]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+          </div>
+          <div>
+            <h4 id="txt-advisor" class="font-serif font-bold text-sm">Kalveria · Advisor</h4>
+            <p id="txt-online" class="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span> Online
+            </p>
+          </div>
+        </div>
+        <button onclick="toggleChat()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 bg-[#FDFBF7]">
+        <div class="flex justify-start">
+          <div class="max-w-[85%] p-3 rounded-2xl text-xs leading-relaxed bg-stone-100 text-stone-800 rounded-bl-none border border-[#E6E1DA]">
+            <span id="chat-welcome-msg">Hello! I am Kalveria, your style advisor at KalveriasWear. How can I help you today?</span>
+            <div class="text-[9px] mt-1 text-right text-stone-400">Now</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-2.5 bg-stone-50 border-t border-[#E6E1DA] flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="quickChat('pants')" id="btn-q-pants" class="whitespace-nowrap bg-white hover:bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] border border-[#E6E1DA] transition-colors font-medium flex-shrink-0">👖 Pants</button>
+        <button onclick="quickChat('sizes')" id="btn-q-sizes" class="whitespace-nowrap bg-white hover:bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] border border-[#E6E1DA] transition-colors font-medium flex-shrink-0">📏 Sizes (S-XL)</button>
+        <button onclick="quickChat('shipping')" id="btn-q-ship" class="whitespace-nowrap bg-white hover:bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] border border-[#E6E1DA] transition-colors font-medium flex-shrink-0">📦 Shipping & Returns</button>
+      </div>
+
+      <div class="p-3 bg-white border-t border-[#E6E1DA] flex items-center gap-2">
+        <input type="text" id="chat-input" placeholder="Type your query..." class="flex-1 bg-stone-50 border border-[#E6E1DA] rounded-full px-4 py-2 text-xs text-[#1A1A1A] placeholder-stone-400 focus:outline-none focus:border-[#1A1A1A]">
+        <button onclick="sendUserMessage()" class="p-2.5 rounded-full bg-[#1A1A1A] text-white hover:bg-stone-800 transition-colors flex-shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#1A1A1A] text-[#FDFBF7] py-16 border-t border-stone-800 mt-20 overflow-x-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-white text-[#1A1A1A] flex items-center justify-center font-serif font-bold flex-shrink-0">K</div>
+            <span class="text-xl font-serif font-bold text-white tracking-wider">Kalverias<span class="text-[#D4B996]">Wear</span></span>
+          </div>
+          <p id="txt-footer-desc" class="text-xs text-stone-400 leading-relaxed">Fictional demo store specialized in fashion and footwear with a clean, professional editorial aesthetic.</p>
+          <div id="txt-created-by" class="text-xs font-medium text-[#D4B996] bg-stone-900 px-3 py-1.5 rounded-full inline-block border border-stone-800">Created by Norbidata</div>
+        </div>
+
+        <div>
+          <h4 id="txt-footer-cats" class="text-xs font-bold text-white uppercase tracking-wider mb-4">Categories</h4>
+          <ul class="space-y-2.5 text-xs text-stone-400">
+            <li><button onclick="navigateTo('pantalones')" id="f-cat-1" class="hover:text-white transition-colors text-left">Pants</button></li>
+            <li><button onclick="navigateTo('camisas')" id="f-cat-2" class="hover:text-white transition-colors text-left">Shirts</button></li>
+            <li><button onclick="navigateTo('franelas')" id="f-cat-3" class="hover:text-white transition-colors text-left">T-Shirts</button></li>
+            <li><button onclick="navigateTo('vestidos')" id="f-cat-4" class="hover:text-white transition-colors text-left">Dresses</button></li>
+            <li><button onclick="navigateTo('shorts')" id="f-cat-5" class="hover:text-white transition-colors text-left">Shorts</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 id="txt-footer-help" class="text-xs font-bold text-white uppercase tracking-wider mb-4">Help & Support</h4>
+          <ul class="space-y-2.5 text-xs text-stone-400">
+            <li><button onclick="toggleChat()" class="hover:text-white transition-colors text-left">Kalveria Advisor</button></li>
+            <li id="f-ship" class="hover:text-white transition-colors cursor-pointer">Shipping & Tracking</li>
+            <li id="f-size" class="hover:text-white transition-colors cursor-pointer">Size Guide</li>
+            <li id="f-return" class="hover:text-white transition-colors cursor-pointer">Return Policy</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 id="txt-footer-demo" class="text-xs font-bold text-white uppercase tracking-wider mb-4">Demo Notice</h4>
+          <p id="txt-footer-demo-text" class="text-xs text-stone-500 leading-relaxed mb-4">This site is an interactive demo showcase with no real monetary transactions. All products and brands are fictional.</p>
+          <div class="flex items-center gap-2 text-[11px] text-stone-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+            <span id="txt-secure">Secure Editorial Environment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-stone-800 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-4 text-center sm:text-left">
+        <p id="txt-rights">© 2026 KalveriasWear · All rights reserved.</p>
+        <p class="text-stone-400 font-medium">Demo ficticia creada con excelencia por Norbidata</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT APP LOGIC -->
+  <script>
+    // i18n Dictionary
+    const DICT = {
+      EN: {
+        demoBadge: "Fictional fashion & footwear demo store · Created by Norbidata",
+        brandSub: "Editorial Fashion Store",
+        exploreProductsBtn: "Explore Products",
+        backToHome: "← Back to Home",
+        newColBadge: "New Editorial Collection 2026",
+        heroTitlePart1: "Casual elegance,",
+        heroTitlePart2: "timeless design.",
+        heroDesc: "Welcome to KalveriasWear. Explore our curated selection of pants, shirts, t-shirts, dresses, and shorts crafted to stand out naturally.",
+        support247Title: "24/7 Personalized Support",
+        support247Desc: "Style advice and direct assistance with every purchase",
+        exploreByCat: "Explore by Category",
+        exploreByCatDesc: "Click any category to open its dedicated view with exclusive models.",
+        exclusiveModels: "2 exclusive models",
+        essenceBadge: "Our Essence",
+        whatIsTitle: "What is KalveriasWear?",
+        whatIsDesc: "We are a fictional demo store specialized in casual fashion, pants, shirts, t-shirts, dresses, and shorts. Designed to offer a clean, close, and professional editorial experience.",
+        feat1Title: "Casual Fashion & Tailoring",
+        feat1Desc: "Garments with impeccable patterns combining daily comfort with modern style.",
+        feat2Title: "Size & Color Variety",
+        feat2Desc: "Inclusive selection in sizes (S, M, L, XL) and versatile color palettes.",
+        feat3Title: "Agile Navigation",
+        feat3Desc: "Intuitive, fluid shopping process tailored for both desktop and mobile devices.",
+        feat4Title: "24/7 Fast Support",
+        feat4Desc: "Integrated virtual assistant (Kalveria) ready to answer questions instantly.",
+        pillarsBadge: "Our Pillars",
+        missionVisionTitle: "Mission & Vision",
+        missionTitle: "Our Mission",
+        missionDesc: "Provide women's clothing and footwear with current style, comfort, and careful visual presence through a fast, easy-to-navigate digital store.",
+        visionTitle: "Our Vision",
+        visionDesc: "Establish ourselves as a modern, approachable online fashion benchmark adaptable to each customer, highlighting editorial aesthetics.",
+        catTitle: "Categories & Models",
+        catSubtitle: "Select one of our 5 main categories to view its 2 exclusive models with visible sizes.",
+        availableSizes: "Available sizes:",
+        consultModel: "Consult Model",
+        details: "Details:",
+        selectSize: "Select your size:",
+        addToBag: "Add to Bag",
+        consultChat: "Consult via Chat",
+        cartTitle: "Your Editorial Bag",
+        emptyCart: "Your bag is currently empty.",
+        subtotal: "Subtotal",
+        expressShipping: "Express Shipping (Demo)",
+        free: "Free",
+        estimatedTotal: "Estimated Total",
+        proceedToCheckout: "Proceed to Checkout (Demo)",
+        needHelp: "Need help?",
+        advisor: "Kalveria · Advisor",
+        online: "Online",
+        typeQuery: "Type your query...",
+        catBtn: "👗 Catalog",
+        sizesBtn: "📏 Sizes (S-XL)",
+        shippingBtn: "📦 Shipping & Returns",
+        contactBtn: "📞 Contact",
+        footerDesc: "Fictional demo store specialized in fashion and footwear with a clean, professional editorial aesthetic.",
+        createdNotice: "Fictional demo created with excellence by Norbidata",
+        catsHeader: "Categories",
+        helpSupp: "Help & Support",
+        demoNotice: "Demo Notice",
+        demoNoticeText: "This site is an interactive demo showcase with no real monetary transactions. All products and brands are fictional.",
+        secureEnv: "Secure Editorial Environment",
+        rights: "© 2026 KalveriasWear · All rights reserved.",
+        catPants: "Pants",
+        catShirts: "Shirts",
+        catTShirts: "T-Shirts",
+        catDresses: "Dresses",
+        catShorts: "Shorts",
+        descPants: "Impeccable cuts, premium denim and urban silhouettes.",
+        descShirts: "Tailored elegance and lightness for every occasion.",
+        descTShirts: "Organic cotton and high-quality essential basics.",
+        descDresses: "Sophisticated silhouettes and luxurious fluid drape.",
+        descShorts: "Freshness, linen and stylized denim for warm days.",
+        // Products
+        p1Name: "High-Rise Relaxed Fit Jeans",
+        p1Desc: "Premium denim jeans with classic indigo wash and perfect drape.",
+        p2Name: "Tailored Sastrero Pants",
+        p2Desc: "Formal tailored pants with front pleats and impeccable structure.",
+        c1Name: "Classic Fit Linen Shirt",
+        c1Desc: "Breathable natural linen shirt with shirt collar and mother-of-pearl buttons.",
+        c2Name: "Satin Oversize Shirt",
+        c2Desc: "Oversize cut shirt with subtle satin sheen and sophisticated drape.",
+        s1Name: "Organic Cotton Basic T-Shirt",
+        s1Desc: "Crewneck t-shirt crafted in ultra-soft combed organic cotton.",
+        s2Name: "Minimal Premium Oversize T-Shirt",
+        s2Desc: "Relaxed oversize cut t-shirt with heavy weight for impeccable drape.",
+        d1Name: "Elite Satin Midi Dress",
+        d1Desc: "Midi dress with fluid drape in high-sheen satin fabric.",
+        d2Name: "Gala Style Wrap Long Dress",
+        d2Desc: "Long dress with wrap V-neckline and elegant side slit.",
+        sh1Name: "Natural Linen High-Waist Short",
+        sh1Desc: "Fresh and elegant pure linen short with adjustable belt.",
+        sh2Name: "Stylized Denim Short",
+        sh2Desc: "Soft denim short with classic design and clean hem."
+      },
+      ES: {
+        demoBadge: "Demo ficticia de tienda de moda y calzado · Creada por Norbidata",
+        brandSub: "Editorial Fashion Store",
+        exploreProductsBtn: "Explorar productos",
+        backToHome: "← Volver al inicio",
+        newColBadge: "Nueva Colección Editorial 2026",
+        heroTitlePart1: "Elegancia casual,",
+        heroTitlePart2: "diseño atemporal.",
+        heroDesc: "Bienvenida a KalveriasWear. Explora nuestra curaduría en pantalones, camisas, franelas, vestidos y shorts creados para destacar con naturalidad.",
+        support247Title: "24/7 Atención Personalizada",
+        support247Desc: "Asesoría de estilo y soporte directo en cada compra",
+        exploreByCat: "Explora por Categoría",
+        exploreByCatDesc: "Haz clic en cualquier categoría para abrir su vista dedicada con sus modelos exclusivos.",
+        exclusiveModels: "2 modelos exclusivos",
+        essenceBadge: "Nuestra Esencia",
+        whatIsTitle: "¿Qué es KalveriasWear?",
+        whatIsDesc: "Somos una tienda ficticia de demostración especializada en moda casual, pantalones, camisas, franelas, vestidos y shorts. Diseñada para ofrecer una experiencia editorial limpia, cercana y profesional.",
+        feat1Title: "Moda Casual & Sastrería",
+        feat1Desc: "Prendas con patrones impecables que combinan comodidad diaria con estilo moderno.",
+        feat2Title: "Variedad de Tallas & Colores",
+        feat2Desc: "Selección inclusiva en tallas (S, M, L, XL) y paletas cromáticas versátiles.",
+        feat3Title: "Navegación Ágil",
+        feat3Desc: "Proceso de compra intuitivo, fluido y adaptado tanto para escritorio como para dispositivos móviles.",
+        feat4Title: "Atención Rápida 24/7",
+        feat4Desc: "Asistente virtual (Kalveria) integrada para resolver dudas sobre tallas, envíos y horarios al instante.",
+        pillarsBadge: "Nuestros Pilares",
+        missionVisionTitle: "Misión & Visión",
+        missionTitle: "Nuestra Misión",
+        missionDesc: "Brindar ropa y calzado con estilo actual, comodidad y presencia visual cuidada a través de una tienda digital rápida y fácil de recorrer, asegurando calidad en cada costura.",
+        visionTitle: "Nuestra Visión",
+        visionDesc: "Consolidarse como un referente de moda online moderno, cercano y adaptable a cada cliente, destacando por su estética editorial y su compromiso con la satisfacción en cada pedido.",
+        catTitle: "Categorías & Modelos",
+        catSubtitle: "Selecciona una de nuestras 5 categorías principales para ver sus 2 modelos exclusivos con tallas visibles.",
+        availableSizes: "Tallas disponibles:",
+        consultModel: "Consultar Modelo",
+        details: "Detalles:",
+        selectSize: "Selecciona tu talla:",
+        addToBag: "Añadir a Bolsa",
+        consultChat: "Consultar",
+        cartTitle: "Tu Bolsa Editorial",
+        emptyCart: "Tu bolsa está actualmente vacía.",
+        subtotal: "Subtotal",
+        expressShipping: "Envío Express (Demo)",
+        free: "Gratis",
+        estimatedTotal: "Total Estimado",
+        proceedToCheckout: "Proceder al Pago (Demo)",
+        needHelp: "¿Necesitas ayuda?",
+        advisor: "Kalveria · Asesora",
+        online: "En línea",
+        typeQuery: "Escribe tu consulta...",
+        catBtn: "👗 Catálogo",
+        sizesBtn: "📏 Tallas (S-XL)",
+        shippingBtn: "📦 Envíos & Cambios",
+        contactBtn: "📞 Contacto",
+        footerDesc: "Tienda ficticia de demostración especializada en moda y calzado con estética editorial limpia y profesional.",
+        createdNotice: "Demo ficticia creada con excelencia por Norbidata",
+        catsHeader: "Categorías",
+        helpSupp: "Ayuda & Soporte",
+        demoNotice: "Nota de Demostración",
+        demoNoticeText: "Este sitio es un escaparate demostrativo interactivo sin transacciones monetarias reales. Todos los productos y marcas son ficticios.",
+        secureEnv: "Entorno Editorial Seguro",
+        rights: "© 2026 KalveriasWear · Todos los derechos reservados.",
+        catPants: "Pantalones",
+        catShirts: "Camisas",
+        catTShirts: "Franelas",
+        catDresses: "Vestidos",
+        catShorts: "Shorts",
+        descPants: "Cortes impecables, denim prémium y siluetas urbanas.",
+        descShirts: "Elegancia sastrera y ligereza para cada ocasión.",
+        descTShirts: "Algodón orgánico y básicos esenciales de alta calidad.",
+        descDresses: "Siluetas sofisticadas y caída fluida de lujo.",
+        descShorts: "Frescura, lino y denim estilizado para días cálidos.",
+        // Products
+        p1Name: "Jeans Relaxed Fit de Tiro Alto",
+        p1Desc: "Jeans de mezclilla prémium con lavado índigo clásico y caída perfecta.",
+        p2Name: "Pantalón Tailored Sastrero",
+        p2Desc: "Pantalón formal de sastre con pinzas frontales y estructura impecable.",
+        c1Name: "Camisa Lino Classic Fit",
+        c1Desc: "Camisa en lino natural respirable con cuello camisero y botones de nácar.",
+        c2Name: "Camisa Satinada Oversize",
+        c2Desc: "Camisa de corte oversize con brillo satinado sutil y caída sofisticada.",
+        s1Name: "Franela Básica Algodón Orgánico",
+        s1Desc: "Franela de cuello redondo confeccionada en algodón orgánico peinado.",
+        s2Name: "Camiseta Oversize Premium Minimal",
+        s2Desc: "Camiseta de corte relajado oversize con gramaje pesado.",
+        d1Name: "Vestido Midi Satinado Élite",
+        d1Desc: "Vestido midi con caída fluida en tejido satinado de alto brillo.",
+        d2Name: "Vestido Largo Cruzado Estilo Gala",
+        d2Desc: "Vestido largo con escote en V cruzado y abertura lateral elegante.",
+        sh1Name: "Short High-Waist de Lino Natural",
+        sh1Desc: "Short fresco y elegante en lino puro con cinturón ajustable.",
+        sh2Name: "Short Denim Estilizado",
+        sh2Desc: "Short en denim suave con diseño clásico y dobladillo limpio."
+      },
+      AR: {
+        demoBadge: "متجر تجريبي خيالي للأزياء والأحذية · تم إنشاؤه بواسطة Norbidata",
+        brandSub: "متجر الأزياء التحريري",
+        exploreProductsBtn: "استكشف المنتجات",
+        backToHome: "← العودة للرئيسية",
+        newColBadge: "مجموعة التحرير الجديدة 2026",
+        heroTitlePart1: "أناقة عادية،",
+        heroTitlePart2: "تصميم خالد.",
+        heroDesc: "مرحباً بك في KalveriasWear. استكشف مجموعتنا المختارة من السراويل، والقمصان، والتيشيرتات، والفساتين، والشورتات المصممة لتبرز بشكل طبيعي.",
+        support247Title: "دعم شخصي 24/7",
+        support247Desc: "استشارات الأناقة والمساعدة المباشرة مع كل عملية شراء",
+        exploreByCat: "استكشاف حسب الفئة",
+        exploreByCatDesc: "انقر فوق أي فئة لفتح عرضها المخصص مع النماذج الحصرية.",
+        exclusiveModels: "نموذجان حصريان",
+        essenceBadge: "جوهرنا",
+        whatIsTitle: "ما هو KalveriasWear؟",
+        whatIsDesc: "نحن متجر تجريبي خيالي متخصص في الأزياء الكاجوال، السراويل، القمصان، التيشيرتات، الفساتين، والشورتات. مصمم لتقديم تجربة تحريرية نظيفة ومهنية.",
+        feat1Title: "الأزياء الكاجوال والتفصيل",
+        feat1Desc: "قطع بتصميمات لا تشوبها شائبة تجمع بين الراحة اليومية والأسلوب الحديث.",
+        feat2Title: "تشكيلة المقاسات والألوان",
+        feat2Desc: "تشكيلة شاملة للمقاسات (S, M, L, XL) وتشكيلات ألوان متعددة.",
+        feat3Title: "تصفح مرن وسريع",
+        feat3Desc: "عملية تسوق بديهية وسلسة مصممة لأجهزة سطح المكتب والهواتف المحمولة.",
+        feat4Title: "دعم سريع 24/7",
+        feat4Desc: "مساعد افتراضي مدمج (Kalveria) جاهز للإجابة على الأسئلة فوراً.",
+        pillarsBadge: "ركائزنا",
+        missionVisionTitle: "المهمة والرؤية",
+        missionTitle: "مهمتنا",
+        missionDesc: "توفير الملابس والأحذية بأسلوب عصري وراقي من خلال متجر رقمي سريع وسهل التصفح مع ضمان الجودة.",
+        visionTitle: "رؤيتنا",
+        visionDesc: "أن نكون مرجعاً للأزياء عبر الإنترنت يتميز بالجماليات التحريرية والتزامنا بالرضا في كل طلب.",
+        catTitle: "الفئات والنماذج",
+        catSubtitle: "اختر إحدى فئاتنا الـ 5 الرئيسية لعرض النموذجين الحصريين مع المقاسات المرئية.",
+        availableSizes: "المقاسات المتوفرة:",
+        consultModel: "استشارة النموذج",
+        details: "التفاصيل:",
+        selectSize: "اختر مقاسك:",
+        addToBag: "أضف إلى الحقيبة",
+        consultChat: "استشارة",
+        cartTitle: "حقيبتك التحريرية",
+        emptyCart: "حقيبتك فارغة حالياً.",
+        subtotal: "المجموع الفرعي",
+        expressShipping: "شحن سريع (تجريبي)",
+        free: "مجاني",
+        estimatedTotal: "المجموع المقدر",
+        proceedToCheckout: "إتمام الشراء (تجريبي)",
+        needHelp: "هل تحتاج للمساعدة؟",
+        advisor: "كاليفريا · المستشارة",
+        online: "متصل الآن",
+        typeQuery: "اكتب استفسارك...",
+        catBtn: "👗 الكتالوج",
+        sizesBtn: "📏 المقاسات (S-XL)",
+        shippingBtn: "📦 الشحن والإرجاع",
+        contactBtn: "📞 الاتصال",
+        footerDesc: "متجر تجريبي خيالي متخصص في الأزياء والأحذية بجماليات تحريرية نظيفة واحترافية.",
+        createdNotice: "عرض تجريبي تم إنشاؤه بتميز بواسطة Norbidata",
+        catsHeader: "الفئات",
+        helpSupp: "المساعدة والدعم",
+        demoNotice: "ملاحظة تجريبية",
+        demoNoticeText: "هذا الموقع هو معرض تجريبي تفاعلي بدون معاملات مالية حقيقية. جميع المنتجات والعلامات التجارية خيالية.",
+        secureEnv: "بيئة تحريرية آمنة",
+        rights: "© 2026 KalveriasWear · جميع الحقوق محفوظة.",
+        catPants: "بناطيل",
+        catShirts: "قمصان",
+        catTShirts: "تيشيرتات",
+        catDresses: "فساتين",
+        catShorts: "شورتات",
+        descPants: "قصات لا تشوبها شائبة، جينز فاخر وتصميمات حضرية.",
+        descShirts: "أناقة تفصيلية وخفة لكل مناسبة.",
+        descTShirts: "قطن عضوي وأساسيات عالية الجودة.",
+        descDresses: "تصميمات أنيقة وانسدال فاخر.",
+        descShorts: "انتتعاش، كتان وجينز مصمم للأيام الدافئة.",
+        // Products
+        p1Name: "جينز واسع بخصر مرتفع",
+        p1Desc: "جينز فاخر بغسيل نيلي كلاسيكي وانسدال مثالي.",
+        p2Name: "بنطلون تفصيل رسمي",
+        p2Desc: "بنطلون رسمي بتصميم أنيق وهيكل لا تشوبه شائبة.",
+        c1Name: "قميص كتان كلاسيك",
+        c1Desc: "قميص من الكتان الطبيعي القابل للتنفس مع ياقة وأزرار صدفية.",
+        c2Name: "قميص ساتان واسع",
+        c2Desc: "قميص بتصميم واسع ولمعان ساتان خفيف.",
+        s1Name: "تيشيرت قطن عضوي أساسي",
+        s1Desc: "تيشيرت بقبة دائرية مصنوع من القطن العضوى فائق النعومة.",
+        s2Name: "تيشيرت واسع فاخر ومينيمال",
+        s2Desc: "تيشيرت بتصميم مريح ووزن ثقيل لانسدال مثالي.",
+        d1Name: "فستان ميدي ساتان نخب أول",
+        d1Desc: "فستان ميدي بانسدال انسيابي من قماش الساتان اللامع.",
+        d2Name: "فستان طويل بتصميم ملفوف",
+        d2Desc: "فستان طويل بقبة V ملفوف مع فتحة جانبية أنيقة.",
+        sh1Name: "شورت كتان طبيعي بخصر مرتفع",
+        sh1Desc: "شورت كتان نقي ومنعش مع حزام قابل للتعديل.",
+        sh2Name: "شورت جينز عصري",
+        sh2Desc: "شورت من الدنيم الناعم بتصميم كلاسيكي وحواف نظيفة."
+      }
+    };
+
+    let currentLang = 'EN';
+    let currentView = 'home';
+    let cart = []; // Empty by default
+
+    const CATEGORIES = [
+      { id: 'pantalones', nameKey: 'catPants', descKey: 'descPants' },
+      { id: 'camisas', nameKey: 'catShirts', descKey: 'descShirts' },
+      { id: 'franelas', nameKey: 'catTShirts', descKey: 'descTShirts' },
+      { id: 'vestidos', nameKey: 'catDresses', descKey: 'descDresses' },
+      { id: 'shorts', nameKey: 'catShorts', descKey: 'descShorts' }
+    ];
+
+    const PRODUCTS = [
+      { id: 'pant-1', nameKey: 'p1Name', category: 'pantalones', categoryLabelKey: 'catPants', priceNum: 89.00, price: '$89.00', rating: 4.9, descKey: 'p1Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Indigo', hex:'#1e3a8a'}, {name:'Washed Black', hex:'#27272a'}], imageUrl: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80', modelName: 'Valeria S.' },
+      { id: 'pant-2', nameKey: 'p2Name', category: 'pantalones', categoryLabelKey: 'catPants', priceNum: 95.00, price: '$95.00', rating: 4.8, descKey: 'p2Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Sand Beige', hex:'#d4b996'}, {name:'Classic Black', hex:'#18181b'}], imageUrl: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80', modelName: 'Camila R.' },
+      { id: 'cam-1', nameKey: 'c1Name', category: 'camisas', categoryLabelKey: 'catShirts', priceNum: 75.00, price: '$75.00', rating: 4.8, descKey: 'c1Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Pure White', hex:'#ffffff'}, {name:'Sand Beige', hex:'#d4b996'}], imageUrl: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=500&q=80', modelName: 'Lucía M.' },
+      { id: 'cam-2', nameKey: 'c2Name', category: 'camisas', categoryLabelKey: 'catShirts', priceNum: 82.00, price: '$82.00', rating: 4.9, descKey: 'c2Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Classic Black', hex:'#18181b'}, {name:'Terracotta', hex:'#9a3412'}], imageUrl: 'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=500&q=80', modelName: 'Elena P.' },
+      { id: 'shirt-1', nameKey: 's1Name', category: 'franelas', categoryLabelKey: 'catTShirts', priceNum: 38.00, price: '$38.00', rating: 4.9, descKey: 's1Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Pure White', hex:'#ffffff'}, {name:'Carbon Black', hex:'#18181b'}], imageUrl: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=500&q=80', modelName: 'Mateo L.' },
+      { id: 'shirt-2', nameKey: 's2Name', category: 'franelas', categoryLabelKey: 'catTShirts', priceNum: 45.00, price: '$45.00', rating: 4.7, descKey: 's2Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Washed Black', hex:'#27272a'}, {name:'Indigo', hex:'#1e3a8a'}], imageUrl: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=500&q=80', modelName: 'Sofía M.' },
+      { id: 'dress-1', nameKey: 'd1Name', category: 'vestidos', categoryLabelKey: 'catDresses', priceNum: 135.00, price: '$135.00', rating: 5.0, descKey: 'd1Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Terracotta', hex:'#9a3412'}, {name:'Classic Black', hex:'#18181b'}], imageUrl: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80', modelName: 'Daniela G.' },
+      { id: 'dress-2', nameKey: 'd2Name', category: 'vestidos', categoryLabelKey: 'catDresses', priceNum: 150.00, price: '$150.00', rating: 4.9, descKey: 'd2Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Indigo', hex:'#1e3a8a'}, {name:'Classic Black', hex:'#18181b'}], imageUrl: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=500&q=80', modelName: 'Carla F.' },
+      { id: 'short-1', nameKey: 'sh1Name', category: 'shorts', categoryLabelKey: 'catShorts', priceNum: 65.00, price: '$65.00', rating: 4.8, descKey: 'sh1Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Sand Beige', hex:'#d4b996'}, {name:'Natural White', hex:'#f5f5f4'}], imageUrl: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=500&q=80', modelName: 'Lucía P.' },
+      { id: 'short-2', nameKey: 'sh2Name', category: 'shorts', categoryLabelKey: 'catShorts', priceNum: 58.00, price: '$58.00', rating: 4.7, descKey: 'sh2Desc', sizes: ['S', 'M', 'L', 'XL'], colors: [{name:'Indigo', hex:'#1e3a8a'}, {name:'Washed Black', hex:'#27272a'}], imageUrl: 'https://images.unsplash.com/photo-1565181050368-f99335552431?auto=format&fit=crop&w=500&q=80', modelName: 'Paula N.' }
+    ];
+
+    let activeModalProduct = null;
+    let selectedModalSize = 'M';
+    let selectedColorIndices = {};
+
+    function t(key) {
+      return DICT[currentLang]?.[key] || DICT['EN']?.[key] || key;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').innerText = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 3000);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang.toLowerCase();
+      document.documentElement.dir = lang === 'AR' ? 'rtl' : 'ltr';
+
+      ['EN', 'ES', 'AR'].forEach(l => {
+        const btn = document.getElementById(`lang-${l.toLowerCase()}`);
+        if (l === lang) {
+          btn.className = 'px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-all bg-[#1A1A1A] text-white shadow-sm';
+        } else {
+          btn.className = 'px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-all text-stone-600 hover:text-black';
+        }
+      });
+
+      render();
+      updateCartUI();
+    }
+
+    function navigateTo(viewId, pushHistory = true) {
+      currentView = viewId;
+      if (pushHistory) {
+        try {
+          history.pushState({ view: viewId }, '', `#${viewId}`);
+        } catch(e) {}
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    window.addEventListener('popstate', (e) => {
+      const modalOpen = !document.getElementById('product-modal').classList.contains('hidden');
+      const cartOpen = !document.getElementById('cart-drawer').classList.contains('hidden');
+
+      if (modalOpen) {
+        closeModal();
+        try { history.pushState({ view: currentView }, '', `#${currentView}`); } catch(err) {}
+        return;
+      }
+      if (cartOpen) {
+        toggleCart(false);
+        try { history.pushState({ view: currentView }, '', `#${currentView}`); } catch(err) {}
+        return;
+      }
+
+      const stateView = e.state?.view || 'home';
+      currentView = stateView;
+      render();
+    });
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        updateCartUI();
+      } else {
+        drawer.classList.remove('flex');
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function handleCartBackdropClick(e) {
+      if (e.target.id === 'cart-drawer') {
+        toggleCart(false);
+      }
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === 'product-modal') {
+        closeModal();
+      }
+    }
+
+    function toggleChat() {
+      const win = document.getElementById('chat-window');
+      win.classList.toggle('hidden');
+    }
+
+    function quickChat(type) {
+      const chatMsgs = document.getElementById('chat-messages');
+      let reply = "";
+      if (type === 'pants') {
+        navigateTo('pantalones');
+        toggleChat();
+        return;
+      } else if (type === 'sizes') {
+        reply = currentLang === 'AR' ? 'جميع الموديلات متوفرة بمقاسات S, M, L, XL.' : currentLang === 'ES' ? 'Todos los modelos están disponibles en tallas S, M, L y XL.' : 'All models are available in S, M, L, and XL sizes.';
+      } else if (type === 'shipping') {
+        reply = currentLang === 'AR' ? 'استمتع بشحن مجاني سريع و30 يوماً للإرجاع.' : currentLang === 'ES' ? 'Disfrutas de envíos rápidos gratuitos y 30 días para cambios.' : 'Enjoy free fast shipping and 30 days for returns.';
+      }
+      
+      const botWrapper = document.createElement('div');
+      botWrapper.className = "flex justify-start";
+      const botBubble = document.createElement('div');
+      botBubble.className = "max-w-[85%] p-3 rounded-2xl text-xs leading-relaxed bg-stone-100 text-stone-800 rounded-bl-none border border-[#E6E1DA]";
+      botBubble.textContent = reply;
+      const timeDiv = document.createElement('div');
+      timeDiv.className = "text-[9px] mt-1 text-right text-stone-400";
+      timeDiv.innerText = "Now";
+      botBubble.appendChild(timeDiv);
+      botWrapper.appendChild(botBubble);
+      chatMsgs.appendChild(botWrapper);
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    }
+
+    function sendUserMessage() {
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const chatMsgs = document.getElementById('chat-messages');
+      
+      const msgWrapper = document.createElement('div');
+      msgWrapper.className = "flex justify-end";
+      const msgBubble = document.createElement('div');
+      msgBubble.className = "max-w-[85%] p-3 rounded-2xl text-xs leading-relaxed bg-[#1A1A1A] text-white rounded-br-none shadow-sm";
+      msgBubble.textContent = val; // Secure textContent against injection
+      const timeDiv = document.createElement('div');
+      timeDiv.className = "text-[9px] mt-1 text-right text-stone-300";
+      timeDiv.innerText = "Now";
+      msgBubble.appendChild(timeDiv);
+      msgWrapper.appendChild(msgBubble);
+      chatMsgs.appendChild(msgWrapper);
+
+      input.value = '';
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+
+      setTimeout(() => {
+        const botReply = currentLang === 'AR' ? 'شكراً لرسالتك! يمكنك استكشاف فئاتنا عبر القائمة.' : currentLang === 'ES' ? '¡Gracias por tu mensaje! Puedes explorar nuestras categorías.' : 'Thanks for your message! You can explore our categories.';
+        
+        const botWrapper = document.createElement('div');
+        botWrapper.className = "flex justify-start";
+        const botBubble = document.createElement('div');
+        botBubble.className = "max-w-[85%] p-3 rounded-2xl text-xs leading-relaxed bg-stone-100 text-stone-800 rounded-bl-none border border-[#E6E1DA]";
+        botBubble.textContent = botReply; // Secure
+        const botTime = document.createElement('div');
+        botTime.className = "text-[9px] mt-1 text-right text-stone-400";
+        botTime.innerText = "Now";
+        botBubble.appendChild(botTime);
+        botWrapper.appendChild(botBubble);
+        chatMsgs.appendChild(botWrapper);
+
+        chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      }, 600);
+    }
+
+    function addToCart(productId, size = 'M', colorName = '') {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+
+      const chosenColor = colorName || p.colors[selectedColorIndices[productId] || 0].name;
+
+      const existingIndex = cart.findIndex(item => item.productId === productId && item.size === size && item.color === chosenColor);
+      if (existingIndex > -1) {
+        cart[existingIndex].quantity += 1;
+      } else {
+        cart.push({
+          cartItemId: Math.random().toString(36).substring(2),
+          productId: p.id,
+          name: t(p.nameKey),
+          priceNum: p.priceNum,
+          price: p.price,
+          size: size,
+          color: chosenColor,
+          imageUrl: p.imageUrl,
+          quantity: 1
+        });
+      }
+
+      updateCartBadge();
+      updateCartUI();
+      closeModal();
+      showToast(currentLang === 'AR' ? `تمت إضافة "${t(p.nameKey)}" إلى حقيبتك!` : currentLang === 'ES' ? `¡"${t(p.nameKey)}" añadido a tu bolsa!` : `"${t(p.nameKey)}" added to your bag!`);
+    }
+
+    function updateQuantity(cartItemId, delta) {
+      const item = cart.find(x => x.cartItemId === cartItemId);
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        removeFromCart(cartItemId);
+      } else {
+        updateCartBadge();
+        updateCartUI();
+      }
+    }
+
+    function removeFromCart(cartItemId) {
+      cart = cart.filter(x => x.cartItemId !== cartItemId);
+      updateCartBadge();
+      updateCartUI();
+      showToast(currentLang === 'AR' ? 'تمت إزالة المنتَج من الحقيبة' : currentLang === 'ES' ? 'Artículo eliminado de la bolsa' : 'Item removed from bag');
+    }
+
+    function updateCartBadge() {
+      const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cart-badge').innerText = totalCount;
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal-val');
+      const totalEl = document.getElementById('cart-total-val');
+
+      if (!container || !subtotalEl || !totalEl) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-stone-400 text-sm">
+            <svg class="w-12 h-12 mx-auto mb-3 stroke-stone-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+            <p>${t('emptyCart')}</p>
+          </div>
+        `;
+        subtotalEl.innerText = '$0.00';
+        totalEl.innerText = '$0.00';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map(item => {
+        subtotal += item.priceNum * item.quantity;
+        return `
+          <div class="bg-stone-50 p-4 rounded-xl border border-[#E6E1DA] flex items-center gap-4">
+            <div class="w-16 h-20 rounded-lg overflow-hidden bg-stone-200 flex-shrink-0">
+              <img src="${item.imageUrl}" alt="${item.name}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif font-bold text-[#1A1A1A] text-sm truncate">${item.name}</h4>
+              <p class="text-xs text-stone-500">${item.size} · ${item.color}</p>
+              <div class="text-[#1A1A1A] font-bold text-sm mt-1">${item.price}</div>
+              
+              <div class="flex items-center gap-3 mt-2">
+                <div class="flex items-center border border-[#E6E1DA] rounded-lg bg-white">
+                  <button onclick="updateQuantity('${item.cartItemId}', -1)" class="px-2 py-0.5 text-xs font-bold text-stone-600 hover:bg-stone-100">-</button>
+                  <span class="px-2.5 text-xs font-semibold">${item.quantity}</span>
+                  <button onclick="updateQuantity('${item.cartItemId}', 1)" class="px-2 py-0.5 text-xs font-bold text-stone-600 hover:bg-stone-100">+</button>
+                </div>
+                <button onclick="removeFromCart('${item.cartItemId}')" class="text-xs text-rose-600 hover:underline font-medium">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      subtotalEl.innerText = `$${subtotal.toFixed(2)}`;
+      totalEl.innerText = `$${subtotal.toFixed(2)}`;
+    }
+
+    function checkoutSimulation() {
+      if (cart.length === 0) {
+        showToast(currentLang === 'AR' ? 'حقيبتك فارغة!' : currentLang === 'ES' ? '¡Tu bolsa está vacía!' : 'Your bag is empty!');
+        return;
+      }
+      cart = [];
+      updateCartBadge();
+      toggleCart(false);
+      showToast(currentLang === 'AR' ? 'تمت محاكاة الدفع بنجاح!' : currentLang === 'ES' ? '¡Simulación de pago completada!' : 'Checkout simulation completed successfully!');
+    }
+
+    function openModal(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+
+      activeModalProduct = p;
+      selectedModalSize = 'M';
+
+      const modalBody = document.getElementById('modal-body');
+      modalBody.innerHTML = `
+        <div class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden bg-stone-100 flex-shrink-0">
+          <img src="${p.imageUrl}" alt="${t(p.nameKey)}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
+        </div>
+        <div class="space-y-4 min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#8C6D53]">${t(p.categoryLabelKey)}</span>
+          <h2 class="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A]">${t(p.nameKey)}</h2>
+          <div class="text-xl sm:text-2xl font-bold text-[#1A1A1A]">${p.price}</div>
+          <p class="text-xs text-stone-600 leading-relaxed">${t(p.descKey)}</p>
+          <div>
+            <h4 class="text-xs font-bold text-stone-500 uppercase mb-2">${t('selectSize')}</h4>
+            <div id="modal-sizes-container" class="flex gap-2">
+              ${p.sizes.map(sz => `
+                <button onclick="selectModalSize('${sz}')" id="modal-sz-${sz}" class="w-9 h-9 rounded-lg font-semibold text-xs border transition-all ${sz === selectedModalSize ? 'bg-[#1A1A1A] border-[#1A1A1A] text-white' : 'bg-stone-50 border-[#E6E1DA] text-stone-700 hover:bg-stone-100'}">
+                  ${sz}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button onclick="addToCart('${p.id}', selectedModalSize)" class="flex-1 py-3.5 rounded-full bg-[#1A1A1A] hover:bg-stone-800 text-white font-semibold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2">
+              <span>${t('addToBag')}</span>
+            </button>
+            <button onclick="closeModal(); toggleChat();" class="px-4 py-3.5 rounded-full bg-stone-100 hover:bg-stone-200 text-[#1A1A1A] font-semibold text-xs transition-all flex items-center justify-center gap-1.5 border border-[#E6E1DA]">
+              <span>${t('consultChat')}</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('product-modal').classList.remove('hidden');
+      document.getElementById('product-modal').classList.add('flex');
+    }
+
+    function selectModalSize(sz) {
+      selectedModalSize = sz;
+      if (!activeModalProduct) return;
+      const container = document.getElementById('modal-sizes-container');
+      container.innerHTML = activeModalProduct.sizes.map(s => `
+        <button onclick="selectModalSize('${s}')" id="modal-sz-${s}" class="w-9 h-9 rounded-lg font-semibold text-xs border transition-all ${s === selectedModalSize ? 'bg-[#1A1A1A] border-[#1A1A1A] text-white' : 'bg-stone-50 border-[#E6E1DA] text-stone-700 hover:bg-stone-100'}">
+          ${s}
+        </button>
+      `).join('');
+    }
+
+    function closeModal() {
+      document.getElementById('product-modal').classList.remove('flex');
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    // Render Main Content according to currentView
+    function render() {
+      document.getElementById('txt-demo-badge').innerText = t('demoBadge');
+      document.getElementById('txt-brand-sub').innerText = t('brandSub');
+      document.getElementById('txt-back-home').innerText = t('backToHome');
+      document.getElementById('txt-cart-title').innerText = t('cartTitle');
+      document.getElementById('txt-subtotal').innerText = t('subtotal');
+      document.getElementById('txt-shipping').innerText = t('expressShipping');
+      document.getElementById('txt-free').innerText = t('free');
+      document.getElementById('txt-est-total').innerText = t('estimatedTotal');
+      document.getElementById('txt-checkout').innerText = t('proceedToCheckout');
+      document.getElementById('txt-advisor').innerText = t('advisor');
+      document.getElementById('txt-online').innerText = t('online');
+      document.getElementById('chat-welcome-msg').innerText = t('heroDesc').substring(0, 75) + '...';
+      document.getElementById('chat-input').placeholder = t('typeQuery');
+      document.getElementById('btn-q-pants').innerText = t('catBtn');
+      document.getElementById('btn-q-sizes').innerText = t('sizesBtn');
+      document.getElementById('btn-q-ship').innerText = t('shippingBtn');
+
+      document.getElementById('txt-footer-desc').innerText = t('footerDesc');
+      document.getElementById('txt-created-by').innerText = t('createdNotice');
+      document.getElementById('txt-footer-cats').innerText = t('catsHeader');
+      document.getElementById('txt-footer-help').innerText = t('helpSupp');
+      document.getElementById('txt-footer-demo').innerText = t('demoNotice');
+      document.getElementById('txt-footer-demo-text').innerText = t('demoNoticeText');
+      document.getElementById('txt-secure').innerText = t('secureEnv');
+      document.getElementById('txt-rights').innerText = t('rights');
+
+      document.getElementById('f-cat-1').innerText = t('catPants');
+      document.getElementById('f-cat-2').innerText = t('catShirts');
+      document.getElementById('f-cat-3').innerText = t('catTShirts');
+      document.getElementById('f-cat-4').innerText = t('catDresses');
+      document.getElementById('f-cat-5').innerText = t('catShorts');
+      document.getElementById('f-ship').innerText = "Shipping & Tracking";
+      document.getElementById('f-size').innerText = "Size Guide";
+      document.getElementById('f-return').innerText = "Return Policy";
+
+      const backBtn = document.getElementById('back-home-btn');
+      if (currentView !== 'home') {
+        backBtn.className = "flex whitespace-nowrap items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#8C6D53] transition-colors bg-stone-100 px-3 sm:px-4 py-2 rounded-full border border-[#E6E1DA] flex-shrink-0";
+      } else {
+        backBtn.className = "hidden";
+      }
+
+      const main = document.getElementById('main-content');
+
+      if (currentView === 'home') {
+        main.innerHTML = `
+          <!-- Hero Editorial Portada (Home) -->
+          <section class="relative overflow-hidden py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              
+              <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100 border border-[#E6E1DA] text-[#1A1A1A] text-xs font-medium tracking-wider uppercase">
+                  <span class="w-2 h-2 rounded-full bg-[#8C6D53]"></span>
+                  ${t('newColBadge')}
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-7xl font-serif font-normal tracking-tight leading-[1.1] text-[#1A1A1A]">
+                  ${t('heroTitlePart1')} <span class="italic font-light text-[#8C6D53]">${t('heroTitlePart2')}</span>
+                </h1>
+
+                <p class="text-sm sm:text-base lg:text-lg text-stone-600 max-w-xl font-normal leading-relaxed">
+                  ${t('heroDesc')}
+                </p>
+
+                <div class="flex flex-wrap gap-4 pt-2">
+                  <button onclick="navigateTo('pantalones')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-[#1A1A1A] hover:bg-stone-800 text-white font-medium text-sm tracking-wide shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-3 group">
+                    <span>${t('exploreProductsBtn')}</span>
+                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                  </button>
+                </div>
+
+                <div class="pt-6 sm:pt-8 border-t border-[#E6E1DA] flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-[#1A1A1A] flex-shrink-0">
+                    <span class="text-[#8C6D53] font-bold">✓</span>
+                  </div>
+                  <div>
+                    <h4 class="text-base sm:text-lg font-serif font-bold text-[#1A1A1A]">${t('support247Title')}</h4>
+                    <p class="text-xs text-stone-500">${t('support247Desc')}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Editorial Photo Grid -->
+              <div class="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+                <div class="space-y-4">
+                  <div class="relative rounded-2xl overflow-hidden shadow-xl h-64 sm:h-80 bg-stone-200">
+                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80" alt="Editorial Fashion Model" loading="lazy" decoding="async" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
+                    <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-semibold text-[#1A1A1A]">Pants & Denim</div>
+                  </div>
+                </div>
+                <div class="space-y-4 pt-6 sm:pt-8">
+                  <div class="relative rounded-2xl overflow-hidden shadow-xl h-64 sm:h-80 bg-stone-200">
+                    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=500&q=80" alt="Editorial Fashion Models" loading="lazy" decoding="async" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
+                    <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-semibold text-[#1A1A1A]">Casual Wear</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Categories Preview Grid -->
+          <section class="py-12 sm:py-16 bg-[#F7F4EF] border-t border-[#E6E1DA]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-[#8C6D53] px-3.5 py-1.5 rounded-full bg-white border border-[#E6E1DA] inline-block">${t('exploreByCat')}</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-normal mt-3 text-[#1A1A1A]">${t('exploreByCat')}</h2>
+                <p class="text-stone-600 text-xs sm:text-sm mt-2">${t('exploreByCatDesc')}</p>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                ${CATEGORIES.map(cat => `
+                  <div onclick="navigateTo('${cat.id}')" class="bg-white p-4 sm:p-6 rounded-2xl border border-[#E6E1DA] hover:border-[#1A1A1A] cursor-pointer transition-all duration-300 hover:shadow-md text-center group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-stone-100 mx-auto flex items-center justify-center text-[#1A1A1A] group-hover:bg-[#1A1A1A] group-hover:text-white transition-colors mb-2.5 sm:mb-3">
+                      ✦
+                    </div>
+                    <h3 class="font-serif font-bold text-sm sm:text-base text-[#1A1A1A]">${t(cat.nameKey)}</h3>
+                    <p class="text-[10px] sm:text-[11px] text-stone-500 mt-0.5 sm:mt-1">${t('exclusiveModels')}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- What is KalveriasWear & What We Offer -->
+          <section class="py-16 sm:py-20 bg-[#FDFBF7] border-t border-[#E6E1DA]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-[#8C6D53] px-3.5 py-1.5 rounded-full bg-white border border-[#E6E1DA] inline-block">${t('essenceBadge')}</span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-normal text-[#1A1A1A]">${t('whatIsTitle')}</h2>
+                <p class="text-stone-600 text-sm sm:text-lg leading-relaxed">${t('whatIsDesc')}</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-[#E6E1DA] shadow-sm">
+                  <h3 class="text-base sm:text-lg font-serif font-bold mb-2 text-[#1A1A1A]">${t('feat1Title')}</h3>
+                  <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${t('feat1Desc')}</p>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-[#E6E1DA] shadow-sm">
+                  <h3 class="text-base sm:text-lg font-serif font-bold mb-2 text-[#1A1A1A]">${t('feat2Title')}</h3>
+                  <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${t('feat2Desc')}</p>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-[#E6E1DA] shadow-sm">
+                  <h3 class="text-base sm:text-lg font-serif font-bold mb-2 text-[#1A1A1A]">${t('feat3Title')}</h3>
+                  <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${t('feat3Desc')}</p>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-[#E6E1DA] shadow-sm">
+                  <h3 class="text-base sm:text-lg font-serif font-bold mb-2 text-[#1A1A1A]">${t('feat4Title')}</h3>
+                  <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${t('feat4Desc')}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Mission & Vision -->
+          <section class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+              <span class="text-xs font-semibold uppercase tracking-widest text-[#8C6D53] px-3.5 py-1.5 rounded-full bg-stone-100 border border-[#E6E1DA] inline-block">${t('pillarsBadge')}</span>
+              <h2 class="text-2xl sm:text-4xl font-serif font-normal mt-3 text-[#1A1A1A]">${t('missionVisionTitle')}</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+              <div class="bg-white p-6 sm:p-10 rounded-2xl border border-[#E6E1DA] shadow-sm">
+                <h3 class="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A] mb-3">${t('missionTitle')}</h3>
+                <p class="text-stone-600 text-xs sm:text-base leading-relaxed">${t('missionDesc')}</p>
+              </div>
+              <div class="bg-white p-6 sm:p-10 rounded-2xl border border-[#E6E1DA] shadow-sm">
+                <h3 class="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1A] mb-3">${t('visionTitle')}</h3>
+                <p class="text-stone-600 text-xs sm:text-base leading-relaxed">${t('visionDesc')}</p>
+              </div>
+            </div>
+          </section>
+        `;
+      } else {
+        // CATEGORY VIEW
+        const catData = CATEGORIES.find(c => c.id === currentView);
+        const prods = PRODUCTS.filter(p => p.category === currentView);
+
+        main.innerHTML = `
+          <section class="py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="mb-10 sm:mb-12 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E6E1DA]">
+                <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#8C6D53] transition-colors bg-white px-4 py-2.5 rounded-full border border-[#E6E1DA] shadow-sm w-fit flex-shrink-0">
+                  <span>${t('backToHome')}</span>
+                </button>
+
+                <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                  ${CATEGORIES.map(cat => `
+                    <button onclick="navigateTo('${cat.id}')" class="px-3 sm:px-4 py-2 rounded-full text-xs font-semibold transition-all ${currentView === cat.id ? 'bg-[#1A1A1A] text-white shadow-md' : 'bg-white text-stone-700 hover:bg-stone-100 border border-[#E6E1DA]'} flex-shrink-0">
+                      ${t(cat.nameKey)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <span class="text-xs font-semibold uppercase tracking-widest text-[#8C6D53] px-3.5 py-1.5 rounded-full bg-white border border-[#E6E1DA] inline-block">${t('catTitle')}</span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-normal text-[#1A1A1A]">${t(catData.nameKey)}</h2>
+                <p class="text-stone-600 text-xs sm:text-base">${t(catData.descKey)}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+              ${prods.map(p => `
+                <div class="bg-white rounded-2xl border border-[#E6E1DA] hover:border-stone-400 p-5 sm:p-6 shadow-sm transition-all duration-300 flex flex-col justify-between">
+                  <div>
+                    <div class="relative w-full h-80 sm:h-96 rounded-xl overflow-hidden mb-5 sm:mb-6 bg-stone-100">
+                      <img src="${p.imageUrl}" alt="${t(p.nameKey)}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
+                      <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-medium text-stone-800 shadow-sm">Model: ${p.modelName}</div>
+                      <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-stone-800 flex items-center gap-1 shadow-sm">
+                        <span>★ ${p.rating}</span>
+                      </div>
+                    </div>
+
+                    <div class="flex justify-between items-start mb-2">
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-[#8C6D53]">${t(p.categoryLabelKey)}</span>
+                      <span class="text-lg sm:text-xl font-serif font-bold text-[#1A1A1A]">${p.price}</span>
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl font-serif font-bold text-[#1A1A1A] mb-2">${t(p.nameKey)}</h3>
+                    <p class="text-xs sm:text-sm text-stone-600 mb-4 leading-relaxed">${t(p.descKey)}</p>
+
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-6">
+                      <span class="text-xs text-stone-500 font-medium mr-1">${t('availableSizes')}</span>
+                      ${p.sizes.map(sz => `<span class="text-xs bg-stone-100 border border-[#E6E1DA] px-2.5 py-1 rounded font-semibold text-stone-800">${sz}</span>`).join('')}
+                    </div>
+                  </div>
+
+                  <button onclick="openModal('${p.id}')" class="w-full py-3.5 rounded-full bg-stone-100 hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white font-semibold text-xs uppercase tracking-wider border border-[#E6E1DA] hover:border-[#1A1A1A] transition-all flex items-center justify-center gap-2">
+                    <span>${t('consultModel')}</span>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+    }
+
+    // Initial render & history setup
+    render();
+    updateCartUI();
+  </script>
+</body>
+</html>
